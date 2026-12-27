@@ -29,7 +29,7 @@ module s2p #(
   always_comb
     unique case (state)
       RX: next_state = (ser_valid && count == N - 1) ? TX : RX;
-      TX: next_state = par_ready ? TX : RX;
+      TX: next_state = par_ready ? RX : TX;
     endcase
 
 
