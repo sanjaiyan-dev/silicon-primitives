@@ -21,9 +21,9 @@ module s2p #(
   logic [     N-1:0] shift_reg;
 
 
-  assign par_data  = 8'b0;
-  assign ser_ready = (state == TX);
-  assign par_valid = (state == RX);
+  assign par_data  = shift_reg;
+  assign ser_ready = (state == RX);
+  assign par_valid = (state == TX);
 
 
   always_comb
